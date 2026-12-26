@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Macragge Blue",
+    "manufacturer": "Games Workshop",
+    "brand": "Citadel",
+    "range": "Base",
+    "type": "opaque",
+    "colorHex": "#1F3D7B",
+    "code": null,
+    "discontinued": false,
+    "tata": ""
+  },
+  {
+    "name": "Mephiston Red",
+    "manufacturer": "Games Workshop",
+    "brand": "Citadel",
+    "range": "Base",
+    "type": "opaque",
+    "colorHex": "#8E020F",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "name": "Runefang Steel",
+    "manufacturer": "Games Workshop",
+    "brand": "Citadel",
+    "range": "Layer",
+    "type": "opaque",
+    "colorHex": "#9BA3A6",
+    "code": null,
+    "discontinued": false,
+    "metallic": true
+  }
+]
