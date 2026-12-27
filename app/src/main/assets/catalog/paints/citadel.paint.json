@@ -7,8 +7,7 @@
     "type": "opaque",
     "colorHex": "#1F3D7B",
     "code": null,
-    "discontinued": false,
-    "tata": ""
+    "discontinued": false
   },
   {
     "name": "Mephiston Red",
@@ -30,5 +29,15 @@
     "code": null,
     "discontinued": false,
     "metallic": true
+  },
+  {
+    "name": "Nuln Oil",
+    "manufacturer": "Games Workshop",
+    "brand": "Citadel",
+    "range": "Shade",
+    "type": "wash",
+    "colorHex": "#B3AFAE",
+    "code": null,
+    "discontinued": false
   }
 ]

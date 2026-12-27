@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import fr.ralzareck.prismaticgallery.data.local.AppDatabase
 import fr.ralzareck.prismaticgallery.data.local.paint.CatalogPaint
 import fr.ralzareck.prismaticgallery.data.local.paint.Paint
+import fr.ralzareck.prismaticgallery.data.local.paint.PaintType
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -44,7 +45,7 @@ class PaintsViewModel(application: Application) : AndroidViewModel(application) 
                 name = name,
                 brandId = "custom",
                 range = "Custom",
-                type = "Custom",
+                type = PaintType.OTHER,
                 colorHex = colorHex ?: "#FF888888",
                 quantityOwned = 1
             )
