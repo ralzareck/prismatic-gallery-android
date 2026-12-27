@@ -47,7 +47,7 @@ interface PaintDao {
         manufacturerId: Long?,
         brandId: Long?,
         range: String?,
-        type: String?,
+        type: PaintType?,
         metallic: Boolean?,
         includeDiscontinued: Boolean
     ): Flow<List<CatalogPaint>>
@@ -71,5 +71,5 @@ interface PaintDao {
     fun getRanges(): Flow<List<String>>
 
     @Query("SELECT DISTINCT type FROM paints ORDER BY type")
-    fun getTypes(): Flow<List<String>>
+    fun getTypes(): Flow<List<PaintType>>
 }

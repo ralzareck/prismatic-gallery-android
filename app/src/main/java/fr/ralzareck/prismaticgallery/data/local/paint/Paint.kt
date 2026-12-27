@@ -25,7 +25,7 @@ data class Paint(
     /** */
     val range: String,
     /** */
-    val type: String,
+    val type: PaintType,
     /** */
     val colorHex: String,
     /** */

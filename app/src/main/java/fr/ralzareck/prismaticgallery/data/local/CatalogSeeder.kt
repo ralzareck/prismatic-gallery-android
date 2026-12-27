@@ -5,6 +5,7 @@ import android.util.Log
 import fr.ralzareck.prismaticgallery.data.local.brand.Brand
 import fr.ralzareck.prismaticgallery.data.local.manufacturer.Manufacturer
 import fr.ralzareck.prismaticgallery.data.local.paint.Paint
+import fr.ralzareck.prismaticgallery.data.local.paint.PaintType
 import org.json.JSONArray
 
 class CatalogSeeder(
@@ -69,7 +70,7 @@ class CatalogSeeder(
                     name = p.getString("name"),
                     brandId = brandIdByKey.getValue("$manufacturer/$brand"),
                     range = p.getString("range"),
-                    type = p.getString("type"),
+                    type = PaintType from p.getString("type"),
                     colorHex = p.getString("colorHex"),
                     code = if (p.isNull("code")) null else p.getString("code"),
                     discontinued = p.optBoolean("discontinued", false),

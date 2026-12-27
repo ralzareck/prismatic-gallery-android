@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.ralzareck.prismaticgallery.data.local.paint.CatalogPaint
+import fr.ralzareck.prismaticgallery.data.local.paint.PaintType
 import fr.ralzareck.prismaticgallery.ui.ColorSwatch
 
 
@@ -65,7 +66,7 @@ fun CatalogScreen(viewModel: CatalogViewModel = viewModel()) {
 @Composable
 fun FilterChips(
     ranges: List<String>,
-    types: List<String>,
+    types: List<PaintType>,
     filters: CatalogFilters,
     onRangeClick: (String) -> Unit,
     onTypeClick: (String) -> Unit,
@@ -84,8 +85,8 @@ fun FilterChips(
             items(types) { type ->
                 FilterChip(
                     selected = filters.type == type,
-                    onClick = { onTypeClick(type) },
-                    label = { Text(type) }
+                    onClick = { onTypeClick(type.value) },
+                    label = { Text(type.value) }
                 )
             }
             item {
@@ -124,7 +125,7 @@ fun CatalogRow(item: CatalogPaint, onAdd: () -> Unit) {
         Column(Modifier.padding(horizontal = 12.dp).weight(1f)) {
             Text(item.paint.name, style = MaterialTheme.typography.titleMedium)
             Text(
-                "${item.paint.range} · ${item.paint.type}" +
+                "${item.paint.range} · ${item.paint.type.value.replaceFirstChar { it.titlecase() }}" +
                         if (item.paint.metallic) " · metallic" else "",
                 style = MaterialTheme.typography.bodySmall
             )

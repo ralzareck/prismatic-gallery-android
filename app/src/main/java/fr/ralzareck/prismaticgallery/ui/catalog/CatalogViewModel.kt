@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import fr.ralzareck.prismaticgallery.data.local.AppDatabase
 import fr.ralzareck.prismaticgallery.data.local.paint.CatalogPaint
 import fr.ralzareck.prismaticgallery.data.local.paint.Paint
+import fr.ralzareck.prismaticgallery.data.local.paint.PaintType
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -25,7 +26,7 @@ class CatalogViewModel(application: Application) : AndroidViewModel(application)
     val ranges: StateFlow<List<String>> = db.paintDao().getRanges()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    val types: StateFlow<List<String>> = db.paintDao().getTypes()
+    val types: StateFlow<List<PaintType>> = db.paintDao().getTypes()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     val items: StateFlow<List<CatalogPaint>> = _filters
@@ -46,7 +47,7 @@ class CatalogViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun toggleType(value: String) {
-        _filters.update { it.copy(type = if (it.type == value) null else value) }
+        _filters.update { it.copy(type = if (it.type == PaintType from value) null else PaintType from value) }
     }
 
     fun cycleMetallic() {
