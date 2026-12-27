@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generated Schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "manufacturer": {
+        "type": "string"
+      },
+      "brand": {
+        "type": "string"
+      },
+      "range": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string"
+      },
+      "colorHex": {
+        "type": "string"
+      },
+      "code": {
+        "type": "null"
+      },
+      "discontinued": {
+        "type": "boolean"
+      },
+      "metallic": {
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "manufacturer",
+      "brand",
+      "range",
+      "type",
+      "colorHex"
+    ]
+  }
+}

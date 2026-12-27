@@ -1,0 +1,24 @@
+[
+  {
+    "name":  "Games Workshop",
+    "country": "United Kingdom",
+    "link": "https://www.warhammer.com/",
+    "brands": [
+      {
+        "name": "Citadel"
+      }
+    ]
+  },
+  {
+    "name":  "Vallejo",
+    "country": "Spain",
+    "link": "https://vallejocolors.com/",
+    "brands": []
+  },
+  {
+    "name": "The Army Painter",
+    "country": "Scotland",
+    "link": "https://thearmypainter.com/",
+    "brands": []
+  }
+]
