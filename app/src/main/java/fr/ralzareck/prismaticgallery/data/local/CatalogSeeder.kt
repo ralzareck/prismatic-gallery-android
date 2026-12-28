@@ -2,12 +2,15 @@ package fr.ralzareck.prismaticgallery.data.local
 
 import android.content.Context
 import android.util.Log
+import androidx.room.withTransaction
+import fr.ralzareck.prismaticgallery.data.local.barcode.Barcode
 import fr.ralzareck.prismaticgallery.data.local.brand.Brand
 import fr.ralzareck.prismaticgallery.data.local.paint.Paint
 import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintBinder
 import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintFormat
 import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintType
 import fr.ralzareck.prismaticgallery.data.local.range.Range
+import fr.ralzareck.prismaticgallery.data.local.tags.PaintTag
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -20,6 +23,7 @@ class CatalogSeeder(
         val brandsData = JSONObject(readAsset("catalog/brands.json"))
         val brands = mutableListOf<Brand>()
         val ranges = mutableListOf<Range>()
+        val rangeIdByKey = mutableMapOf<String, String>()
 
         for (bKey in brandsData.keys()) {
             val b = brandsData.getJSONObject(bKey)
@@ -53,17 +57,15 @@ class CatalogSeeder(
                     metallic = r.optBoolean("metallic"),
                     note = r.optString("note")
                 ))
+                rangeIdByKey["$bKey/$rKey"] = rId
             }
 
         }
-        db.brandDao().insertAll(brands)
-        db.rangeDao().insertAll(ranges)
-
-        val rangeIdByKey = db.rangeDao().getAllWithBrand()
-            .associateBy { "${it.brandName}/${it.name}" }.mapValues { it.value.id }
 
         val paintFiles = context.assets.list("catalog/paints")
             ?.filter { it.endsWith(".json") }.orEmpty()
+        val paintTags = mutableListOf<PaintTag>()
+        val barcodes = mutableListOf<Barcode>()
         val paints = paintFiles.flatMap { fileName ->
             val array = JSONArray(readAsset("catalog/paints/$fileName"))
             List(array.length()) { i ->
@@ -76,6 +78,24 @@ class CatalogSeeder(
                     range,
                     p.getString("name")
                 ).joinToString("-"))
+                val tagArray = p.optJSONArray("tags")
+                if (tagArray != null) {
+                    paintTags += List(tagArray.length()) { j ->
+                        PaintTag(
+                            paintId = pId,
+                            tag = tagArray.getString(j)
+                        )
+                    }
+                }
+                val barcodeArray = p.optJSONArray("barcode")
+                if (barcodeArray != null) {
+                    barcodes += List(barcodeArray.length()) { j ->
+                        Barcode(
+                            value = barcodeArray.getString(j),
+                            paintId = pId
+                        )
+                    }
+                }
                 Paint(
                     id = pId,
                     name = p.getString("name"),
@@ -88,7 +108,14 @@ class CatalogSeeder(
                 )
             }
         }
-        db.paintDao().insertAll(paints)
+
+        db.withTransaction {
+            db.brandDao().insertAll(brands)
+            db.rangeDao().insertAll(ranges)
+            db.paintDao().insertAll(paints)
+            db.paintTagDao().insertAll(paintTags)
+            db.barcodeDao().insertAll(barcodes)
+        }
     }
 
     private fun readAsset(path: String): String =
