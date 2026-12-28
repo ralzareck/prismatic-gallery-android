@@ -5,6 +5,9 @@
     "range": "Base",
     "type": "opaque",
     "colorHex": "#1F3D7B",
+    "barcode": [
+      "5011921196203"
+    ],
     "code": null,
     "discontinued": false,
     "tags": [
@@ -18,6 +21,9 @@
     "range": "Base",
     "type": "opaque",
     "colorHex": "#8E020F",
+    "barcode": [
+      "5011921196159"
+    ],
     "code": null,
     "discontinued": false
   },
@@ -27,6 +33,9 @@
     "range": "Layer",
     "type": "opaque",
     "colorHex": "#9BA3A6",
+    "barcode": [
+      "5011921197675"
+    ],
     "code": null,
     "discontinued": false,
     "metallic": true
@@ -37,6 +46,9 @@
     "range": "Shade",
     "type": "wash",
     "colorHex": "#B3AFAE",
+    "barcode": [
+      "5011921278695"
+    ],
     "code": null,
     "discontinued": false
   }
