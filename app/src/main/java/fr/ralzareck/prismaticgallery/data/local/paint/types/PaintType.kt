@@ -1,4 +1,4 @@
-package fr.ralzareck.prismaticgallery.data.local.paint
+package fr.ralzareck.prismaticgallery.data.local.paint.types
 
 enum class PaintType(var value: String) {
     PRIMER("primer"),
@@ -10,7 +10,7 @@ enum class PaintType(var value: String) {
     OTHER("other");
 
     companion object {
-        private val map = PaintType.entries.associateBy { it.value }
+        private val map = entries.associateBy { it.value }
         infix fun from(value: String): PaintType {
             return map[value.lowercase()] ?: OTHER
         }

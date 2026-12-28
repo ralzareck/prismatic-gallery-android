@@ -5,9 +5,9 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import fr.ralzareck.prismaticgallery.data.local.brand.Brand
-import fr.ralzareck.prismaticgallery.data.local.paint.PaintBinder
-import fr.ralzareck.prismaticgallery.data.local.paint.PaintFormat
-import fr.ralzareck.prismaticgallery.data.local.paint.PaintType
+import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintBinder
+import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintFormat
+import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintType
 
 @Entity(
     tableName = "ranges",

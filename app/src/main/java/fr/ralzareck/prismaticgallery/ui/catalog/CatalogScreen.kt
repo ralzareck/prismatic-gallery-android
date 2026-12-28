@@ -22,7 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.ralzareck.prismaticgallery.data.local.paint.CatalogPaint
-import fr.ralzareck.prismaticgallery.data.local.paint.PaintType
+import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintType
 import fr.ralzareck.prismaticgallery.ui.ColorSwatch
 
 

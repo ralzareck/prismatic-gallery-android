@@ -4,6 +4,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintType
 import fr.ralzareck.prismaticgallery.data.local.range.Range
 
 @Entity(

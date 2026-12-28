@@ -5,8 +5,6 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import fr.ralzareck.prismaticgallery.data.local.AppDatabase
 import fr.ralzareck.prismaticgallery.data.local.paint.CatalogPaint
-import fr.ralzareck.prismaticgallery.data.local.paint.Paint
-import fr.ralzareck.prismaticgallery.data.local.paint.PaintType
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn

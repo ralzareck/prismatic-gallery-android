@@ -1,4 +1,4 @@
-package fr.ralzareck.prismaticgallery.data.local.paint
+package fr.ralzareck.prismaticgallery.data.local.paint.types
 
 enum class PaintFormat(var value: String) {
     BRUSH("brush"),
@@ -7,7 +7,7 @@ enum class PaintFormat(var value: String) {
     OTHER("other");
 
     companion object {
-        private val map = PaintFormat.entries.associateBy { it.value }
+        private val map = entries.associateBy { it.value }
         infix fun from(value: String): PaintFormat {
             return map[value.lowercase()] ?: OTHER
         }

@@ -1,6 +1,6 @@
 package fr.ralzareck.prismaticgallery.ui.catalog
 
-import fr.ralzareck.prismaticgallery.data.local.paint.PaintType
+import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintType
 
 data class CatalogFilters(
     val brandId: String? = null,
