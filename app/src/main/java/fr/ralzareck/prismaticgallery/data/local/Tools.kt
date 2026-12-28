@@ -1,5 +1,7 @@
 package fr.ralzareck.prismaticgallery.data.local
 
+import org.json.JSONArray
+
 /**
  * Format a given string as a valid ID or ID part:
  * - Transform string to lowercase

@@ -32,9 +32,8 @@ class CatalogViewModel(application: Application) : AndroidViewModel(application)
     val items: StateFlow<List<CatalogPaint>> = _filters
         .flatMapLatest { f ->
             db.paintDao().filterCatalog(
-                manufacturerId = null,
-                brandId = null,
-                range = f.range,
+                brandId = f.brandId,
+                rangeId = f.rangeId,
                 type = f.type,
                 metallic = f.metallic,
                 includeDiscontinued = f.includeDiscontinued
@@ -43,7 +42,7 @@ class CatalogViewModel(application: Application) : AndroidViewModel(application)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun toggleRange(value: String) {
-        _filters.update { it.copy(range = if (it.range == value) null else value) }
+        _filters.update { it.copy(rangeId = if (it.rangeId == value) null else value) }
     }
 
     fun toggleType(value: String) {

@@ -9,12 +9,12 @@ interface BrandDao {
     @Insert
     suspend fun insertAll(items: List<Brand>)
 
-    @Query("SELECT * FROM brands") fun getAll(): List<Brand>
+    @Query("SELECT * FROM brands")
+    suspend fun getAll(): List<Brand>
 
-    @Query("""
-        SELECT b.id AS id, b.name AS name, m.name AS manufacturerName
-        FROM brands b JOIN manufacturers m ON m.id = b.manufacturerId
-    """
-    )
-    fun getAllWithManufacturer(): List<CatalogBrandItem>
+    @Query("SELECT * FROM brands WHERE id == :brandId")
+    fun get(brandId: Long?): Brand
+
+    @Query("SELECT COUNT(*) FROM brands")
+    suspend fun count(): Int
 }

@@ -1,18 +1,20 @@
 [
   {
     "name": "Macragge Blue",
-    "manufacturer": "Games Workshop",
-    "brand": "Citadel",
+    "brand": "Warhammer Colour",
     "range": "Base",
     "type": "opaque",
     "colorHex": "#1F3D7B",
     "code": null,
-    "discontinued": false
+    "discontinued": false,
+    "tags": [
+      "blue",
+      "opaque"
+    ]
   },
   {
     "name": "Mephiston Red",
-    "manufacturer": "Games Workshop",
-    "brand": "Citadel",
+    "brand": "Warhammer Colour",
     "range": "Base",
     "type": "opaque",
     "colorHex": "#8E020F",
@@ -21,8 +23,7 @@
   },
   {
     "name": "Runefang Steel",
-    "manufacturer": "Games Workshop",
-    "brand": "Citadel",
+    "brand": "Warhammer Colour",
     "range": "Layer",
     "type": "opaque",
     "colorHex": "#9BA3A6",
@@ -32,8 +33,7 @@
   },
   {
     "name": "Nuln Oil",
-    "manufacturer": "Games Workshop",
-    "brand": "Citadel",
+    "brand": "Warhammer Colour",
     "range": "Shade",
     "type": "wash",
     "colorHex": "#B3AFAE",

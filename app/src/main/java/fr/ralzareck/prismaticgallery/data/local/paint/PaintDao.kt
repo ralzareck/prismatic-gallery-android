@@ -29,24 +29,22 @@ interface PaintDao {
         """
         SELECT 
             p.*, 
-            m.name AS manufacturerName, 
+            r.name AS rangeName, 
             b.name AS brandName
         FROM paints p
-        JOIN brands b ON b.id = p.brandId
-        JOIN manufacturers m ON m.id = b.manufacturerId
-        WHERE (:manufacturerId IS NULL OR b.manufacturerId = :manufacturerId)
-          AND (:brandId IS NULL OR p.brandId = :brandId)
-          AND (:range IS NULL OR p.`range` = :range)
+        JOIN ranges r ON r.id = p.rangeId
+        JOIN brands b ON b.id = r.brandId
+        WHERE (:brandId IS NULL OR r.brandId = :brandId)
+          AND (:rangeId IS NULL OR p.rangeId = :rangeId)
           AND (:type IS NULL OR p.type = :type)
           AND (:metallic IS NULL OR p.metallic = :metallic)
           AND (:includeDiscontinued = 1 OR p.discontinued = 0)
-        ORDER BY m.name, b.name, p.name
+        ORDER BY b.name, r.name, p.name
     """
     )
     fun filterCatalog(
-        manufacturerId: Long?,
-        brandId: Long?,
-        range: String?,
+        brandId: String?,
+        rangeId: String?,
         type: PaintType?,
         metallic: Boolean?,
         includeDiscontinued: Boolean
@@ -56,18 +54,25 @@ interface PaintDao {
         """
         SELECT 
             p.*, 
-            m.name AS manufacturerName, 
-            b.name AS brandName
+            b.name AS brandName, 
+            r.name AS rangeName
         FROM paints p
-        JOIN brands b ON b.id = p.brandId
-        JOIN manufacturers m ON m.id = b.manufacturerId
+        JOIN ranges r ON r.id = p.rangeId
+        JOIN brands b ON b.id = r.brandId
         WHERE p.quantityOwned > 0
         ORDER BY p.name
     """
     )
     fun getOwned(): Flow<List<CatalogPaint>>
 
-    @Query("SELECT DISTINCT `range` FROM paints ORDER BY `range`")
+    @Query(
+    """
+        SELECT 
+            DISTINCT r.name
+        FROM paints p
+        LEFT JOIN ranges r ON r.id = p.rangeId
+        ORDER BY r.name
+    """)
     fun getRanges(): Flow<List<String>>
 
     @Query("SELECT DISTINCT type FROM paints ORDER BY type")
