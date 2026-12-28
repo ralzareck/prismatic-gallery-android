@@ -65,7 +65,7 @@ class CatalogViewModel(application: Application) : AndroidViewModel(application)
 
     fun addToCollection(paint: Paint) {
         viewModelScope.launch {
-            db.paintDao().update(paint.copy(quantityOwned = paint.quantityOwned + 1))
+            db.ownedPaintDao().addToCollection(paint.id)
         }
     }
 }

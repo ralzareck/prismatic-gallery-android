@@ -46,7 +46,7 @@ fun PaintsScreen(viewModel: PaintsViewModel = viewModel()) {
                     ColorSwatch(item.paint.colorHex)
                     Text(item.paint.name, Modifier.padding(horizontal = 12.dp).weight(1f))
                     TextButton(onClick = { viewModel.decrement(item) }) { Text("−") }
-                    Text("${item.paint.quantityOwned}")
+                    Text("${item.quantity}")
                     TextButton(onClick = { viewModel.increment(item) }) { Text("+") }
                     IconButton(onClick = { viewModel.remove(item) }) {
                         Icon(Icons.Default.Delete, contentDescription = "remove")

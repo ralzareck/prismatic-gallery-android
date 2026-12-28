@@ -11,28 +11,30 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class PaintsViewModel(application: Application) : AndroidViewModel(application) {
-    private val dao = AppDatabase.get(application).paintDao()
+    private val dao = AppDatabase.get(application).ownedPaintDao()
 
     val items: StateFlow<List<CatalogPaint>> = dao.getOwned()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun increment(item: CatalogPaint) {
         viewModelScope.launch {
-            dao.update(item.paint.copy(quantityOwned = item.paint.quantityOwned + 1))
+            dao.incrementQuantity(item.paint.id)
         }
     }
 
     fun decrement(item: CatalogPaint) {
         viewModelScope.launch {
-            if (item.paint.quantityOwned >= 1) {
-                dao.update(item.paint.copy(quantityOwned = item.paint.quantityOwned - 1))
+            if (item.quantity > 1) {
+                dao.decrementQuantity(item.paint.id)
+            } else {
+                dao.delete(item.paint.id)
             }
         }
     }
 
     fun remove(item: CatalogPaint) {
         viewModelScope.launch {
-            dao.update(item.paint.copy(quantityOwned = 0))
+            dao.delete(item.paint.id)
         }
     }
 

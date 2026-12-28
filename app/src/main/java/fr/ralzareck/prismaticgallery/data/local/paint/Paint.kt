@@ -34,7 +34,5 @@ data class Paint(
     /** */
     val metallic: Boolean = false,
     /** */
-    val notes : String = "",
-    /** */
-    val quantityOwned: Int = 0
+    val notes: String = ""
 )

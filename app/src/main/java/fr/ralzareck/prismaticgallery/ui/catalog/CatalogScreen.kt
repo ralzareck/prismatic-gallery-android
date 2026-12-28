@@ -130,13 +130,13 @@ fun CatalogRow(item: CatalogPaint, onAdd: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall
             )
             Text(
-                if (item.paint.quantityOwned > 0) "Owned ×${item.paint.quantityOwned}" else "Not owned",
+                if (item.quantity > 0) "Owned ×${item.quantity}" else "Not owned",
                 style = MaterialTheme.typography.bodySmall,
-                color = if (item.paint.quantityOwned == 0)
+                color = if (item.quantity == 0)
                     MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.primary
             )
         }
-        if (item.paint.quantityOwned == 0) {
+        if (item.quantity == 0) {
             TextButton(onClick = onAdd) { Text("Add") }
         }
     }
