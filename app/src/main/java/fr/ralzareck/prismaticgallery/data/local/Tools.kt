@@ -1,7 +1,5 @@
 package fr.ralzareck.prismaticgallery.data.local
 
-import org.json.JSONArray
-
 /**
  * Format a given string as a valid ID or ID part:
  * - Transform string to lowercase
@@ -10,5 +8,5 @@ import org.json.JSONArray
  * @return The string transformed into an ID or ID part
  */
 fun formatId(str: String): String {
-    return  str.lowercase().replace(" ", "_")
+    return str.lowercase().replace(" ", "_")
 }

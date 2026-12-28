@@ -2,12 +2,12 @@ package fr.ralzareck.prismaticgallery.data.local
 
 import android.content.Context
 import android.util.Log
-import fr.ralzareck.prismaticgallery.data.local.range.Range
 import fr.ralzareck.prismaticgallery.data.local.brand.Brand
 import fr.ralzareck.prismaticgallery.data.local.paint.Paint
-import fr.ralzareck.prismaticgallery.data.local.paint.PaintBinder
-import fr.ralzareck.prismaticgallery.data.local.paint.PaintFormat
-import fr.ralzareck.prismaticgallery.data.local.paint.PaintType
+import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintBinder
+import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintFormat
+import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintType
+import fr.ralzareck.prismaticgallery.data.local.range.Range
 import org.json.JSONArray
 import org.json.JSONObject
 

@@ -1,4 +1,4 @@
-package fr.ralzareck.prismaticgallery.data.local.paint
+package fr.ralzareck.prismaticgallery.data.local.paint.types
 
 enum class PaintBinder(var value: String) {
     ACRYLIC("acrylic"),
@@ -9,7 +9,7 @@ enum class PaintBinder(var value: String) {
     OTHER("other");
 
     companion object {
-        private val map = PaintBinder.entries.associateBy { it.value }
+        private val map = entries.associateBy { it.value }
         infix fun from(value: String): PaintBinder {
             return map[value.lowercase()] ?: OTHER
         }

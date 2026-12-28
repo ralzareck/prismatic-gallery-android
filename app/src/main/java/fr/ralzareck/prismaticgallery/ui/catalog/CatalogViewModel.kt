@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import fr.ralzareck.prismaticgallery.data.local.AppDatabase
 import fr.ralzareck.prismaticgallery.data.local.paint.CatalogPaint
 import fr.ralzareck.prismaticgallery.data.local.paint.Paint
-import fr.ralzareck.prismaticgallery.data.local.paint.PaintType
+import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintType
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -65,7 +65,7 @@ class CatalogViewModel(application: Application) : AndroidViewModel(application)
 
     fun addToCollection(paint: Paint) {
         viewModelScope.launch {
-            db.paintDao().update(paint.copy(quantityOwned = paint.quantityOwned + 1))
+            db.ownedPaintDao().addToCollection(paint.id)
         }
     }
 }

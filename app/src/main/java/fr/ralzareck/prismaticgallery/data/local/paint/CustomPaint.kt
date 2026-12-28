@@ -1,8 +1,6 @@
 package fr.ralzareck.prismaticgallery.data.local.paint
 
 import androidx.room.Entity
-import androidx.room.ForeignKey
-import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "custom_paints")
@@ -18,6 +16,6 @@ data class CustomPaint(
     val code: String? = null,
     val discontinued: Boolean = false,
     val metallic: Boolean = false,
-    val notes : String = "",
+    val notes: String = "",
     val quantityOwned: Int = 0
 )

@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import fr.ralzareck.prismaticgallery.data.local.paint.types.PaintType
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -25,13 +26,14 @@ interface PaintDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<Paint>)
 
-    @Query(
-        """
+    @Query("""
         SELECT 
             p.*, 
             r.name AS rangeName, 
-            b.name AS brandName
+            b.name AS brandName,
+            COALESCE(op.quantity, 0) AS quantity
         FROM paints p
+        LEFT JOIN owned_paint op ON op.id = p.id
         JOIN ranges r ON r.id = p.rangeId
         JOIN brands b ON b.id = r.brandId
         WHERE (:brandId IS NULL OR r.brandId = :brandId)
@@ -40,8 +42,7 @@ interface PaintDao {
           AND (:metallic IS NULL OR p.metallic = :metallic)
           AND (:includeDiscontinued = 1 OR p.discontinued = 0)
         ORDER BY b.name, r.name, p.name
-    """
-    )
+    """)
     fun filterCatalog(
         brandId: String?,
         rangeId: String?,
@@ -50,23 +51,7 @@ interface PaintDao {
         includeDiscontinued: Boolean
     ): Flow<List<CatalogPaint>>
 
-    @Query(
-        """
-        SELECT 
-            p.*, 
-            b.name AS brandName, 
-            r.name AS rangeName
-        FROM paints p
-        JOIN ranges r ON r.id = p.rangeId
-        JOIN brands b ON b.id = r.brandId
-        WHERE p.quantityOwned > 0
-        ORDER BY p.name
-    """
-    )
-    fun getOwned(): Flow<List<CatalogPaint>>
-
-    @Query(
-    """
+    @Query("""
         SELECT 
             DISTINCT r.name
         FROM paints p
