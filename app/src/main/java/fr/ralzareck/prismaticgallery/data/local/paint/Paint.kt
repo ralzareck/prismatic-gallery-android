@@ -4,16 +4,16 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import fr.ralzareck.prismaticgallery.data.local.brand.Brand
+import fr.ralzareck.prismaticgallery.data.local.range.Range
 
 @Entity(
     tableName = "paints",
     foreignKeys = [ForeignKey(
-        entity = Brand::class,
+        entity = Range::class,
         parentColumns = ["id"],
-        childColumns = ["brandId"]
+        childColumns = ["rangeId"]
     )],
-    indices = [Index("brandId")]
+    indices = [Index("rangeId")]
 )
 data class Paint(
     /** */
@@ -21,9 +21,7 @@ data class Paint(
     /** */
     val name: String,
     /** */
-    val brandId: String,
-    /** */
-    val range: String,
+    val rangeId: String,
     /** */
     val type: PaintType,
     /** */

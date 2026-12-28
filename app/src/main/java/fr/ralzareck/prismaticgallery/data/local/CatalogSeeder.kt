@@ -2,11 +2,14 @@ package fr.ralzareck.prismaticgallery.data.local
 
 import android.content.Context
 import android.util.Log
+import fr.ralzareck.prismaticgallery.data.local.range.Range
 import fr.ralzareck.prismaticgallery.data.local.brand.Brand
-import fr.ralzareck.prismaticgallery.data.local.manufacturer.Manufacturer
 import fr.ralzareck.prismaticgallery.data.local.paint.Paint
+import fr.ralzareck.prismaticgallery.data.local.paint.PaintBinder
+import fr.ralzareck.prismaticgallery.data.local.paint.PaintFormat
 import fr.ralzareck.prismaticgallery.data.local.paint.PaintType
 import org.json.JSONArray
+import org.json.JSONObject
 
 class CatalogSeeder(
     private val context: Context,
@@ -14,42 +17,50 @@ class CatalogSeeder(
 ) {
     suspend fun seedIfEmpty() {
         if (db.paintDao().count() > 0) return
-        Log.d("manufacturerDao", db.manufacturerDao().count().toString())
-        val manufacturerData = JSONArray(readAsset("catalog/manufacturers.json"))
-        val manufacturers = mutableListOf<Manufacturer>()
+        val brandsData = JSONObject(readAsset("catalog/brands.json"))
         val brands = mutableListOf<Brand>()
+        val ranges = mutableListOf<Range>()
 
-        for (i in 0 until manufacturerData.length()) {
-            val m = manufacturerData.getJSONObject(i)
-            Log.d("seedIfEmpty", m.toString())
-            val mId = formatId(m.getString("name"))
-            manufacturers.add(Manufacturer(
-                id = mId,
-                name = m.getString("name"),
-                link = m.getString("link"),
-                country = m.optString("country")
+        for (bKey in brandsData.keys()) {
+            val b = brandsData.getJSONObject(bKey)
+            val bId = formatId(bKey)
+            brands.add(Brand(
+                id = bId,
+                name = bKey,
+                manufacturer = b.optString("manufacturer") ?: bKey,
+                country = b.optString("country"),
+                link = b.getString("link"),
+                discontinued = b.optBoolean("discontinued"),
+                note = b.optString("note")
             ))
 
-            val brandData = m.getJSONArray("brands")
-            for (j in 0 until brandData.length()) {
-                val b = brandData.getJSONObject(j)
-                val bId = formatId(arrayOf(
-                    m.getString("name"),
-                    b.getString("name")
+            Log.d("Brands", b.toString())
+            val rangeData = b.getJSONObject("ranges")
+            for (rKey in rangeData.keys()) {
+                val r = rangeData.getJSONObject(rKey)
+                val rId = formatId(arrayOf(
+                    bKey,
+                    rKey
                 ).joinToString("-"))
-                brands.add(Brand(
-                    id = bId,
-                    name = b.getString("name"),
-                    manufacturerId = mId
+                ranges.add(Range(
+                    id = rId,
+                    name = rKey,
+                    brandId = bId,
+                    format = PaintFormat from r.getString("format"),
+                    binder = PaintBinder from r.getString("binder"),
+                    defaultType = PaintType from r.getString("defaultType"),
+                    discontinued = r.optBoolean("discontinued"),
+                    metallic = r.optBoolean("metallic"),
+                    note = r.optString("note")
                 ))
             }
 
         }
-        db.manufacturerDao().insertAll(manufacturers)
         db.brandDao().insertAll(brands)
+        db.rangeDao().insertAll(ranges)
 
-        val brandIdByKey = db.brandDao().getAllWithManufacturer()
-            .associateBy { "${it.manufacturerName}/${it.name}" }.mapValues { it.value.id }
+        val rangeIdByKey = db.rangeDao().getAllWithBrand()
+            .associateBy { "${it.brandName}/${it.name}" }.mapValues { it.value.id }
 
         val paintFiles = context.assets.list("catalog/paints")
             ?.filter { it.endsWith(".json") }.orEmpty()
@@ -58,18 +69,17 @@ class CatalogSeeder(
             List(array.length()) { i ->
                 val p = array.getJSONObject(i)
                 Log.d("paint", p.getString("type"))
-                val manufacturer = p.getString("manufacturer")
                 val brand = p.getString("brand")
+                val range = p.getString("range")
                 val pId = formatId(arrayOf(
-                    manufacturer,
                     brand,
+                    range,
                     p.getString("name")
                 ).joinToString("-"))
                 Paint(
                     id = pId,
                     name = p.getString("name"),
-                    brandId = brandIdByKey.getValue("$manufacturer/$brand"),
-                    range = p.getString("range"),
+                    rangeId = rangeIdByKey.getValue("$brand/$range"),
                     type = PaintType from p.getString("type"),
                     colorHex = p.getString("colorHex"),
                     code = if (p.isNull("code")) null else p.getString("code"),

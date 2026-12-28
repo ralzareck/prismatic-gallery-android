@@ -56,6 +56,7 @@ fun PaintsScreen(viewModel: PaintsViewModel = viewModel()) {
         }
     }
 
+    /*
     if (showDialog) CustomPaintDialog(
         onDismiss = { showDialog = false },
         onSave = { name, hex ->
@@ -63,6 +64,7 @@ fun PaintsScreen(viewModel: PaintsViewModel = viewModel()) {
             showDialog = false
         }
     )
+    */
 }
 
 @Composable

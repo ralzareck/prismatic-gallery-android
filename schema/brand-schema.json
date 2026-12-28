@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Brand Schema",
+  "type": "object",
+  "patternProperties": {
+    "^([A-Z][A-Za-z]+ )*[A-Z][A-Za-z]+$": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z-]+"
+        },
+        "manufacturer": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "link": {
+          "type": "string",
+          "pattern": "^https?://(?:[A-Za-z0-9-]{1,63}(?<!-)\\.)*[A-Za-z]{2,6}/"
+        },
+        "note": {
+          "type": "string"
+        },
+        "ranges": {
+          "type": "object",
+          "patternProperties": {
+            "^([A-Z][A-Za-z]+ )*[A-Z][A-Za-z]+$": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string",
+                  "pattern": "^[a-z-]+"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "brush",
+                    "airbrush",
+                    "spray"
+                  ]
+                },
+                "binder": {
+                  "type": "string",
+                  "enum": [
+                    "acrylic",
+                    "lacquer",
+                    "alcohol",
+                    "enamel",
+                    "oil"
+                  ]
+                },
+                "defaultType": {
+                  "type": "string",
+                  "enum": [
+                    "contrast",
+                    "opaque",
+                    "primer",
+                    "technical",
+                    "varnish",
+                    "wash"
+                  ]
+                },
+                "discontinued": {
+                  "type": "boolean"
+                },
+                "metallic": {
+                  "type": "boolean"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "format",
+                "binder",
+                "defaultType"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "discontinued": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "country",
+        "link",
+        "ranges"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

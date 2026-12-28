@@ -38,6 +38,7 @@ class PaintsViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    /*
     fun addCustom(name: String, colorHex: String?) {
         viewModelScope.launch {
             val paint = Paint(
@@ -52,4 +53,5 @@ class PaintsViewModel(application: Application) : AndroidViewModel(application) 
             dao.insert(paint)
         }
     }
+    */
 }

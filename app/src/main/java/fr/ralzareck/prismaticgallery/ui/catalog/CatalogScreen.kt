@@ -33,7 +33,7 @@ fun CatalogScreen(viewModel: CatalogViewModel = viewModel()) {
     val ranges by viewModel.ranges.collectAsState()
     val types by viewModel.types.collectAsState()
 
-    val grouped = rows.groupBy { it.manufacturerName to it.brandName }
+    val grouped = rows.groupBy { it.brandName to it.rangeName }
 
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         FilterChips(
@@ -77,7 +77,7 @@ fun FilterChips(
         LazyRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             items(ranges) { range ->
                 FilterChip(
-                    selected = filters.range == range,
+                    selected = filters.rangeId == range,
                     onClick = { onRangeClick(range) },
                     label = { Text(range) }
                 )
@@ -125,7 +125,7 @@ fun CatalogRow(item: CatalogPaint, onAdd: () -> Unit) {
         Column(Modifier.padding(horizontal = 12.dp).weight(1f)) {
             Text(item.paint.name, style = MaterialTheme.typography.titleMedium)
             Text(
-                "${item.paint.range} · ${item.paint.type.value.replaceFirstChar { it.titlecase() }}" +
+                "${item.paint.rangeId} · ${item.paint.type.value.replaceFirstChar { it.titlecase() }}" +
                         if (item.paint.metallic) " · metallic" else "",
                 style = MaterialTheme.typography.bodySmall
             )

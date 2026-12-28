@@ -5,17 +5,28 @@
   "items": {
     "type": "object",
     "properties": {
-      "name": {
-        "type": "string"
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z-]+"
       },
-      "manufacturer": {
-        "type": "string"
+      "name": {
+        "type": "string",
+        "pattern": "^([A-Z][A-Za-z]+ )*[A-Z][A-Za-z]+$"
       },
       "brand": {
-        "type": "string"
+        "type": "string",
+        "pattern": "^([A-Z][A-Za-z]+ )*[A-Z][A-Za-z]+$"
       },
       "range": {
-        "type": "string"
+        "type": "string",
+        "pattern": "^([A-Z][A-Za-z]+ )*[A-Z][A-Za-z]+$"
+      },
+      "barcode": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
       },
       "type": {
         "type": "string",
@@ -28,11 +39,26 @@
           "wash"
         ]
       },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
       "colorHex": {
-        "type": "string"
+        "type": "string",
+        "pattern": "^#[0-9A-F]{6}$"
       },
       "code": {
-        "type": "null"
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "string"
+          }
+        ]
       },
       "discontinued": {
         "type": "boolean"
@@ -44,7 +70,6 @@
     "additionalProperties": false,
     "required": [
       "name",
-      "manufacturer",
       "brand",
       "range",
       "type",
