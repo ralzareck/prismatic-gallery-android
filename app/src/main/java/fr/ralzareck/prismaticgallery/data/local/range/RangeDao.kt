@@ -11,9 +11,11 @@ interface RangeDao {
 
     @Query("SELECT * FROM ranges") fun getAll(): List<Range>
 
+    /*
     @Query("""
         SELECT r.id AS id, r.name AS name, b.name AS brandName
         FROM ranges r JOIN brands b ON b.id = r.brandId
     """)
     fun getAllWithBrand(): List<CatalogRangeItem>
+    */
 }
