@@ -1,15 +1,23 @@
 package fr.ralzareck.prismaticgallery.data.local.range
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Update
 
 @Dao
 interface RangeDao {
     @Insert
     suspend fun insertAll(items: List<Range>)
 
-    @Query("SELECT * FROM ranges") fun getAll(): List<Range>
+    @Update
+    suspend fun updateAll(items: List<Range>)
+
+    @Delete
+    suspend fun deleteAll(items: List<Range>)
+
+    @Query("SELECT * FROM ranges") suspend fun getAll(): List<Range>
 
     /*
     @Query("""
