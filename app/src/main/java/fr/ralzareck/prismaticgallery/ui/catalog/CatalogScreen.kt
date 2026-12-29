@@ -125,7 +125,7 @@ fun CatalogRow(item: CatalogPaint, onAdd: () -> Unit) {
         Column(Modifier.padding(horizontal = 12.dp).weight(1f)) {
             Text(item.paint.name, style = MaterialTheme.typography.titleMedium)
             Text(
-                "${item.paint.rangeId} · ${item.paint.type.value.replaceFirstChar { it.titlecase() }}" +
+                "${item.rangeName} · ${item.paint.type.value.replaceFirstChar { it.titlecase() }}" +
                         if (item.paint.metallic) " · metallic" else "",
                 style = MaterialTheme.typography.bodySmall
             )
