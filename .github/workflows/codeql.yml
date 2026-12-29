@@ -75,7 +75,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
-          packages: platform-tools platforms;android-37.0 build-tools;36.1.0
+          packages: platform-tools platforms;android-37.1 build-tools;36.1.0
 
       - name: Build app
         run: ./gradlew :app:assembleDebug --no-daemon
