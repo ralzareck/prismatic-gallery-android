@@ -2,6 +2,7 @@ package fr.ralzareck.prismaticgallery.data.local
 
 import android.content.Context
 import android.util.Log
+import androidx.core.content.edit
 import androidx.room.withTransaction
 import fr.ralzareck.prismaticgallery.data.local.barcode.Barcode
 import fr.ralzareck.prismaticgallery.data.local.brand.Brand
@@ -14,7 +15,6 @@ import fr.ralzareck.prismaticgallery.data.local.tags.PaintTag
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
-import androidx.core.content.edit
 
 class CatalogSeeder(
     private val context: Context,
