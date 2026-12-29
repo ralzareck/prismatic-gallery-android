@@ -22,5 +22,21 @@
       }
     },
     "discontinued": false
+  },
+  "Vallejo": {
+    "country": "Spain",
+    "link": "https://vallejocolors.com/en",
+    "ranges": {
+      "Game Color": {
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "opaque"
+      },
+      "Model Color": {
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "opaque"
+      }
+    }
   }
 }

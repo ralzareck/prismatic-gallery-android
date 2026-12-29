@@ -7,12 +7,6 @@
     "colorHex": "#1F3D7B",
     "barcode": [
       "5011921196203"
-    ],
-    "code": null,
-    "discontinued": false,
-    "tags": [
-      "blue",
-      "opaque"
     ]
   },
   {
@@ -23,9 +17,7 @@
     "colorHex": "#8E020F",
     "barcode": [
       "5011921196159"
-    ],
-    "code": null,
-    "discontinued": false
+    ]
   },
   {
     "name": "Runefang Steel",
@@ -33,12 +25,10 @@
     "range": "Layer",
     "type": "opaque",
     "colorHex": "#9BA3A6",
+    "metallic": true,
     "barcode": [
       "5011921197675"
-    ],
-    "code": null,
-    "discontinued": false,
-    "metallic": true
+    ]
   },
   {
     "name": "Nuln Oil",
@@ -48,8 +38,6 @@
     "colorHex": "#B3AFAE",
     "barcode": [
       "5011921278695"
-    ],
-    "code": null,
-    "discontinued": false
+    ]
   }
 ]

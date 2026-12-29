@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Charcoal",
+    "brand": "Vallejo",
+    "range": "Game Color",
+    "type": "opaque",
+    "colorHex": "#211D17",
+    "barcode": [
+      "8429551721554"
+    ],
+    "code": "72.155"
+  },
+  {
+    "name": "Steel Grey",
+    "brand": "Vallejo",
+    "range": "Game Color",
+    "type": "opaque",
+    "colorHex": "#4D5960",
+    "barcode": [
+      "4516790070766"
+    ],
+    "code": "72.102"
+  }
+]
