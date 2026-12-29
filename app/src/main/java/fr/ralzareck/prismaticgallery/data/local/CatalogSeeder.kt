@@ -2,7 +2,6 @@ package fr.ralzareck.prismaticgallery.data.local
 
 import android.content.Context
 import android.util.Log
-import androidx.core.content.edit
 import androidx.room.withTransaction
 import fr.ralzareck.prismaticgallery.data.local.barcode.Barcode
 import fr.ralzareck.prismaticgallery.data.local.brand.Brand
@@ -35,17 +34,19 @@ class CatalogSeeder(
         val brandsData = JSONObject(readAsset("catalog/brands.json"))
         val brands = mutableListOf<Brand>()
         val ranges = mutableListOf<Range>()
-        val rangeIdByKey = mutableMapOf<String, String>()
+        val brandSlugByName = mutableMapOf<String, String>()
+        val rangeSlugByKey = mutableMapOf<String, String>()
 
         for (bKey in brandsData.keys()) {
             val b = brandsData.getJSONObject(bKey)
-            val bId = formatId(bKey)
+            val brandSlug = b.optString("slug", slugify(bKey))
+            brandSlugByName[bKey] = brandSlug
             brands.add(Brand(
-                id = bId,
+                id = brandSlug,
                 name = bKey,
-                manufacturer = b.optString("manufacturer") ?: bKey,
+                manufacturer = b.optString("manufacturer", bKey),
                 country = b.optString("country"),
-                link = b.getString("link"),
+                link = b.optString("link"),
                 discontinued = b.optBoolean("discontinued"),
                 note = b.optString("note")
             ))
@@ -54,14 +55,12 @@ class CatalogSeeder(
             val rangeData = b.getJSONObject("ranges")
             for (rKey in rangeData.keys()) {
                 val r = rangeData.getJSONObject(rKey)
-                val rId = formatId(arrayOf(
-                    bKey,
-                    rKey
-                ).joinToString("-"))
+                val rangeSlug = r.optString("slug", slugify(rKey))
+                val rId = "$brandSlug-$rangeSlug"
                 ranges.add(Range(
                     id = rId,
                     name = rKey,
-                    brandId = bId,
+                    brandId = brandSlug,
                     format = PaintFormat from r.getString("format"),
                     binder = PaintBinder from r.getString("binder"),
                     defaultType = PaintType from r.getString("defaultType"),
@@ -69,7 +68,7 @@ class CatalogSeeder(
                     metallic = r.optBoolean("metallic"),
                     note = r.optString("note")
                 ))
-                rangeIdByKey["$bKey/$rKey"] = rId
+                rangeSlugByKey["$bKey/$rKey"] = rangeSlug
             }
         }
 
@@ -84,11 +83,10 @@ class CatalogSeeder(
                 Log.d("paint", p.getString("type"))
                 val brand = p.getString("brand")
                 val range = p.getString("range")
-                val pId = formatId(arrayOf(
-                    brand,
-                    range,
-                    p.getString("name")
-                ).joinToString("-"))
+                val brandSlug = brandSlugByName.getValue(brand)
+                val rangeSlug = rangeSlugByKey.getValue("$brand/$range")
+                val paintSlug = p.optString("slug", slugify(p.getString("name")))
+                val pId = "$brandSlug-$rangeSlug-$paintSlug"
                 val tagArray = p.optJSONArray("tags")
                 if (tagArray != null) {
                     paintTags += List(tagArray.length()) { j ->
@@ -110,7 +108,7 @@ class CatalogSeeder(
                 Paint(
                     id = pId,
                     name = p.getString("name"),
-                    rangeId = rangeIdByKey.getValue("$brand/$range"),
+                    rangeId = "$brandSlug-$rangeSlug",
                     type = PaintType from p.getString("type"),
                     colorHex = p.getString("colorHex"),
                     code = if (p.isNull("code")) null else p.getString("code"),
@@ -158,7 +156,7 @@ class CatalogSeeder(
             if (brandDiff.toDelete.isNotEmpty()) db.brandDao().deleteAll(brandDiff.toDelete)
         }
 
-        prefs.edit { putString(HASH_KEY, hash) }
+        prefs.edit().putString(HASH_KEY, hash).apply()
     }
 
     private fun <T> diffById(
@@ -188,6 +186,11 @@ class CatalogSeeder(
         }
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
+
+    private fun slugify(name: String): String = name.lowercase()
+        .replace(Regex("[^a-z]+"), "-")
+        .replace(Regex("-+"), "-")
+        .trim('-')
 
     private fun readAsset(path: String): String =
         context.assets.open(path).bufferedReader().use { it.readText() }
