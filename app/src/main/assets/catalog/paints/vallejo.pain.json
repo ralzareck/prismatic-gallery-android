@@ -1,5 +1,6 @@
 [
   {
+    "slug": "charcoal",
     "name": "Charcoal",
     "brand": "Vallejo",
     "range": "Game Color",
@@ -11,6 +12,7 @@
     "code": "72.155"
   },
   {
+    "slug": "steel-grey",
     "name": "Steel Grey",
     "brand": "Vallejo",
     "range": "Game Color",

@@ -1,21 +1,25 @@
 {
   "Warhammer Colour": {
+    "slug": "warhammer-colour",
     "country": "United Kingdom",
     "manufacturer": "Games Workshop",
     "link": "https://www.warhammer.com/",
     "note": "Warhammer Colour is the new paint range from Games Workshop that replaces Citadel Colour",
     "ranges": {
       "Base": {
+        "slug": "base",
         "format": "brush",
         "binder": "acrylic",
         "defaultType": "opaque"
       },
       "Layer": {
+        "slug": "layer",
         "format": "brush",
         "binder": "acrylic",
         "defaultType": "opaque"
       },
       "Shade": {
+        "slug": "shade",
         "format": "brush",
         "binder": "acrylic",
         "defaultType": "wash"
@@ -24,15 +28,18 @@
     "discontinued": false
   },
   "Vallejo": {
+    "slug": "vallejo",
     "country": "Spain",
     "link": "https://vallejocolors.com/en",
     "ranges": {
       "Game Color": {
+        "slug": "game-color",
         "format": "brush",
         "binder": "acrylic",
         "defaultType": "opaque"
       },
       "Model Color": {
+        "slug": "model-color",
         "format": "brush",
         "binder": "acrylic",
         "defaultType": "opaque"

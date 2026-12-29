@@ -1,5 +1,6 @@
 [
   {
+    "slug": "macragge-blue",
     "name": "Macragge Blue",
     "brand": "Warhammer Colour",
     "range": "Base",
@@ -10,6 +11,7 @@
     ]
   },
   {
+    "slug": "mephiston-red",
     "name": "Mephiston Red",
     "brand": "Warhammer Colour",
     "range": "Base",
@@ -20,6 +22,7 @@
     ]
   },
   {
+    "slug": "runefang-steel",
     "name": "Runefang Steel",
     "brand": "Warhammer Colour",
     "range": "Layer",
@@ -31,6 +34,7 @@
     ]
   },
   {
+    "slug": "nuln-oil",
     "name": "Nuln Oil",
     "brand": "Warhammer Colour",
     "range": "Shade",
