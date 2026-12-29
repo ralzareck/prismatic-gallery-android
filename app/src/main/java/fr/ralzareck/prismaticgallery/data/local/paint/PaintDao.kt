@@ -26,6 +26,15 @@ interface PaintDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<Paint>)
 
+    @Update
+    suspend fun updateAll(items: List<Paint>)
+
+    @Delete
+    suspend fun deleteAll(items: List<Paint>)
+
+    @Query("SELECT * FROM paints")
+    suspend fun getAll(): List<Paint>
+
     @Query("""
         SELECT 
             p.*, 
