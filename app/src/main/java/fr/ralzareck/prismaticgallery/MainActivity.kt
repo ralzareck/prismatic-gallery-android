@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.FormatPaint
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -43,7 +44,7 @@ class MainActivity : ComponentActivity() {
                             NavigationBarItem(
                                 selected = route == "catalog/paints",
                                 onClick = { navController.navigate("catalog/paints") },
-                                icon = { Icon(Icons.Default.ShoppingCart, contentDescription = null) },
+                                icon = { Icon(Icons.Default.FormatPaint, contentDescription = null) },
                                 label = { Text("My Paints") }
                             )
                         }

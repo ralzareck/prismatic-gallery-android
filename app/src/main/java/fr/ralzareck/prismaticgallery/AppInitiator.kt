@@ -12,7 +12,7 @@ class AppInitiator : Application() {
         super.onCreate()
         val db = AppDatabase.get(this)
         CoroutineScope(Dispatchers.IO).launch {
-            CatalogSeeder(this@AppInitiator, db).seedIfEmpty()
+            CatalogSeeder(this@AppInitiator, db).syncIfNeeded()
         }
     }
 }
