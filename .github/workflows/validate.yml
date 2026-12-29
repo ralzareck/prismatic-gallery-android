@@ -22,7 +22,7 @@ jobs:
 
       - uses: android-actions/setup-android@v4
         with:
-          packages: platform-tools platforms;android-37.0 build-tools;36.1.0
+          packages: platform-tools platforms;android-37.1 build-tools;36.1.0
 
       - uses: gradle/gradle-build-action@v3
         with:
@@ -41,7 +41,7 @@ jobs:
 
       - uses: android-actions/setup-android@v4
         with:
-          packages: platform-tools platforms;android-37.0 build-tools;36.1.0
+          packages: platform-tools platforms;android-37.1 build-tools;36.1.0
 
       - uses: gradle/gradle-build-action@v3
         with:
