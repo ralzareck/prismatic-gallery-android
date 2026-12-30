@@ -47,6 +47,7 @@ interface PaintDao {
         JOIN brands b ON b.id = r.brandId
         WHERE (:brandId IS NULL OR r.brandId = :brandId)
           AND (:rangeId IS NULL OR p.rangeId = :rangeId)
+          AND (:query IS NULL OR p.name LIKE '%' || :query || '%')
           AND (:type IS NULL OR p.type = :type)
           AND (:metallic IS NULL OR p.metallic = :metallic)
           AND (:includeDiscontinued = 1 OR p.discontinued = 0)
@@ -55,6 +56,7 @@ interface PaintDao {
     fun filterCatalog(
         brandId: String?,
         rangeId: String?,
+        query: String?,
         type: PaintType?,
         metallic: Boolean?,
         includeDiscontinued: Boolean

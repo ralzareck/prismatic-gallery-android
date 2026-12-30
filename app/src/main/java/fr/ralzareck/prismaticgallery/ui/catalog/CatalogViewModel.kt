@@ -36,7 +36,8 @@ class CatalogViewModel(application: Application) : AndroidViewModel(application)
                 rangeId = f.rangeId,
                 type = f.type,
                 metallic = f.metallic,
-                includeDiscontinued = f.includeDiscontinued
+                includeDiscontinued = f.includeDiscontinued,
+                query = f.query
             )
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -61,6 +62,10 @@ class CatalogViewModel(application: Application) : AndroidViewModel(application)
 
     fun setIncludeDiscontinued(value: Boolean) {
         _filters.update { it.copy(includeDiscontinued = value) }
+    }
+
+    fun setQuery(value: String) {
+        _filters.update { it.copy(query = value.ifBlank { null }) }
     }
 
     fun addToCollection(paint: Paint) {

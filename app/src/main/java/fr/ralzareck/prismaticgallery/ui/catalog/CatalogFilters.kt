@@ -7,5 +7,6 @@ data class CatalogFilters(
     val rangeId: String? = null,
     val type: PaintType? = null,
     val metallic: Boolean? = null,
-    val includeDiscontinued: Boolean = false
+    val includeDiscontinued: Boolean = false,
+    val query: String? = null
 )

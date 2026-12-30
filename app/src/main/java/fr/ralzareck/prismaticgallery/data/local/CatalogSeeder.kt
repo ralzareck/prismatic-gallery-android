@@ -14,6 +14,7 @@ import fr.ralzareck.prismaticgallery.data.local.tags.PaintTag
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
+import androidx.core.content.edit
 
 class CatalogSeeder(
     private val context: Context,
@@ -156,7 +157,7 @@ class CatalogSeeder(
             if (brandDiff.toDelete.isNotEmpty()) db.brandDao().deleteAll(brandDiff.toDelete)
         }
 
-        prefs.edit().putString(HASH_KEY, hash).apply()
+        prefs.edit { putString(HASH_KEY, hash) }
     }
 
     private fun <T> diffById(
